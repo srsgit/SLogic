@@ -73,7 +73,9 @@ ALL_LOGIC_DIR = $(BUILD_DIR)/all-logic
 NGSCOPECLIENT_DIR = $(BUILD_DIR)/ngscopeclient
 
 LIBSIGROK_BUILD_SYSTEM = autotools
-LIBSIGROK_CONFIGURE_OPTS = --disable-all-drivers --enable-sipeed-slogic-analyzer --disable-bindings --enable-cxx --enable-static --enable-shared
+#LIBSIGROK_CONFIGURE_OPTS = --disable-all-drivers --enable-sipeed-slogic-analyzer --disable-bindings --enable-cxx --enable-static --enable-shared
+LIBSIGROK_CONFIGURE_OPTS = --disable-all-drivers --enable-sipeed-slogic-analyzer --enable-demo --enable-fx2lafw --enable-openbench-logic-sniffer --enable-raspberrypi-pico --disable-bindings --enable-cxx --enable-static --enable-shared
+
 # 交叉编译 win32 时无 glibmm/libsigc++ 依赖，关掉 cxx 绑定
 ifeq ($(CROSS),win32)
 LIBSIGROK_CONFIGURE_OPTS = --disable-all-drivers --enable-sipeed-slogic-analyzer --disable-bindings --enable-static --enable-shared
