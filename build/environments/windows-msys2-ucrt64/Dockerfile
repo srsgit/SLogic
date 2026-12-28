@@ -1,8 +1,10 @@
-FROM ghcr.io/msys2/msys2-docker-experimental
+#FROM ghcr.io/msys2/msys2-docker-experimental
+# Specify an older docker image (approx 10 Dec 2026) otherwise build fails part way through.
+FROM ghcr.io/msys2/msys2-docker-experimental@sha256:6709d404907e70b986dd6b64cbaa00ad89dc74c5dc86dca4d97317ebafcc469a
 
 # Use TUNA mirror for faster downloads
-RUN /usr/bin/msys2 -c "sed -i 's|Server = https://repo.msys2.org/|Server = https://mirrors.tuna.tsinghua.edu.cn/msys2/|g' /etc/pacman.d/mirrorlist* && \
-    sed -i 's|Server = https://mirror.msys2.org/|Server = https://mirrors.tuna.tsinghua.edu.cn/msys2/|g' /etc/pacman.d/mirrorlist*"
+#RUN /usr/bin/msys2 -c "sed -i 's|Server = https://repo.msys2.org/|Server = https://mirrors.tuna.tsinghua.edu.cn/msys2/|g' /etc/pacman.d/mirrorlist* && \
+#    sed -i 's|Server = https://mirror.msys2.org/|Server = https://mirrors.tuna.tsinghua.edu.cn/msys2/|g' /etc/pacman.d/mirrorlist*"
 
 # An MSYS2 runtime upgrade terminates every running MSYS2 process. Keep the
 # outer Linux shell alive so Docker can commit that first upgrade layer.
